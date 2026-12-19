@@ -1,8 +1,10 @@
 # Bayram Eker
 
-I’m a software engineer, independent researcher, and founder of [Neura Parse](https://github.com/neuraparse). My work focuses on **developer tools, formal verification, and the reliability of AI agents**.
+I’m the founder and technical lead at [Neura Parse](https://github.com/neuraparse), where we build **NODERIQ** for mission intelligence and **QFlow Studio** for quantum workflows.
 
-At Neura Parse, I work on **Noderiq** and **QFlow**. My independent research explores quantum approaches to decision-making.
+I work on **AI systems architecture**. I’m particularly interested in what people can independently verify about an agent’s work before they rely on it. That interest draws me to developer tools and formal verification.
+
+My independent research explores quantum approaches to decision-making.
 
 ## Formal verification and proof review
 
