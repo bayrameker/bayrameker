@@ -1,19 +1,21 @@
 # Bayram Eker
 
-I build developer tools that help people review what AI agents change.
+I’m a software engineer, independent researcher, and founder of [Neura Parse](https://github.com/neuraparse). My work focuses on **developer tools, formal verification, and the reliability of AI agents**.
 
-I'm a software engineer, independent researcher, and founder of [Neura Parse](https://github.com/neuraparse), where I work on **Noderiq** and **QFlow**. I also study quantum approaches to decision-making.
+At Neura Parse, I work on **Noderiq** and **QFlow**. My independent research explores quantum approaches to decision-making.
 
-## Proof review in AnTT
+## Formal verification and proof review
 
-**All 90 modules passed, but the proof covered fewer cases.** In [a review experiment](https://github.com/openrattles/rattle/issues/382), I changed a theorem about every input to one about the unit element alone. A test using just that element passed too. A caller that needed the result for an arbitrary input caught the change.
+A proof checker establishes that a proof is valid for a given statement. A reviewer also needs to know whether that statement still guarantees what other code relies on.
 
-In [Open Rattles](https://github.com/openrattles/rattle), the community fork of Rattle, I added [`antt report --goals`](https://github.com/openrattles/rattle/pull/166) so editors and agents can find unfinished proofs across a project and see the expected type and local context for each one.
+In [Open Rattles](https://github.com/openrattles/rattle), the community fork of Rattle, I extended AnTT’s [project reports](https://github.com/openrattles/rattle/pull/166) to expose each open proof goal, its expected type, and the local assumptions available to solve it. I [improved failure diagnostics](https://github.com/openrattles/rattle/pull/181) so developers can see which input values explain a failed proof attempt.
 
-## Agent integrations under review
+In [an experiment with AnTT](https://github.com/openrattles/rattle/issues/382), I narrowed a theorem to a single case. All 90 modules still passed. Rechecking an unchanged caller revealed precisely which guarantee the revised theorem had lost.
 
-- [OpenAI Cookbook](https://github.com/openai/openai-cookbook/pull/3550) — Allow webhook retries after a failed investigation while guarding against duplicate GitHub comments.
-- [Claude Code Action](https://github.com/anthropics/claude-code-action/pull/2209) — Show which CI step is running when an agent checks a workflow over MCP.
-- [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent/pull/1183) — Let agents read resources from MCP servers that expose no tools.
+## AI agents and developer infrastructure
+
+My work with the Model Context Protocol (MCP) spans resource discovery and continuous integration. I adapted the [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent/pull/1183) client to read resources from servers that expose no tools. In [Claude Code Action](https://github.com/anthropics/claude-code-action/pull/2209), I extended the workflow report so an agent can distinguish queued jobs from running ones and identify the active CI step.
+
+For the [OpenAI Cookbook](https://github.com/openai/openai-cookbook/pull/3550), I designed and tested a retry policy for an agent that investigates GitHub issues. The key decision was when to stop retrying. Once the agent submits a comment, GitHub may have saved it even if the request times out.
 
 [bayrameker.com](https://bayrameker.com/) · [LinkedIn](https://www.linkedin.com/in/bayrameker/) · [ORCID](https://orcid.org/0009-0003-0167-5763)
