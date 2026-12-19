@@ -2,18 +2,15 @@
 
 I’m the founder and technical lead at [Neura Parse](https://github.com/neuraparse), where we build **NODERIQ** for mission intelligence and **QFlow Studio** for quantum workflows.
 
-I work on **AI systems architecture**. I’m particularly interested in what people can independently verify about an agent’s work before they rely on it. That interest draws me to developer tools and formal verification.
+I work on **AI systems architecture** and developer tools for independently verifying changes made by AI agents.
 
 My independent research explores quantum approaches to decision-making.
 
-## Proof review in Rattle and AnTT
+## Developer tooling for Rattle and AnTT
 
-I’m interested in [Rattle](https://github.com/anthropics/rattle) because its contracts spell out who has to prove what. Strengthening a `requires` clause can make a function easier to verify while giving every caller more to prove.
+A function can satisfy a revised contract while breaking code that relied on the original guarantee. In my work with [Rattle](https://github.com/anthropics/rattle), I’ve been exploring how to surface that risk during code review by [checking the same caller across revisions](https://github.com/openrattles/rattle/issues/382).
 
-In [Open Rattles](https://github.com/openrattles/rattle), the community fork, I extended AnTT’s [project reports](https://github.com/openrattles/rattle/pull/166) to show each open goal, its expected type, and its local assumptions. I also [improved diagnostics](https://github.com/openrattles/rattle/pull/181) to help developers see which inputs explain a failed proof attempt.
-
-- **Contract review.** Could a review tool illustrate a change to `requires` or `ensures` with [one unchanged caller](https://github.com/openrattles/rattle/issues/382)? I’d like to see what the caller now has to prove or can no longer assume.
-- **Proof repair.** With the contract held fixed, how often can an AI agent repair a proof from the goal and local assumptions alone? Does seeing the whole module help?
+In [Open Rattles](https://github.com/openrattles/rattle), the community fork, I extended AnTT’s [JSON reports](https://github.com/openrattles/rattle/pull/166) to expose the expected type and local assumptions for each unresolved goal. I also [refined the diagnostics](https://github.com/openrattles/rattle/pull/181) to highlight the input values behind a failed check.
 
 ## AI agents and developer infrastructure
 
