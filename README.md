@@ -6,13 +6,14 @@ I work on **AI systems architecture**. I’m particularly interested in what peo
 
 My independent research explores quantum approaches to decision-making.
 
-## Formal verification and proof review
+## Proof review in Rattle and AnTT
 
-A proof checker establishes that a proof is valid for a given statement. A reviewer also needs to know whether that statement still guarantees what other code relies on.
+I’m interested in [Rattle](https://github.com/anthropics/rattle) because its contracts spell out who has to prove what. Strengthening a `requires` clause can make a function easier to verify while giving every caller more to prove.
 
-In [Open Rattles](https://github.com/openrattles/rattle), the community fork of Rattle, I extended AnTT’s [project reports](https://github.com/openrattles/rattle/pull/166) to expose each open proof goal, its expected type, and the local assumptions available to solve it. I [improved failure diagnostics](https://github.com/openrattles/rattle/pull/181) so developers can see which input values explain a failed proof attempt.
+In [Open Rattles](https://github.com/openrattles/rattle), the community fork, I extended AnTT’s [project reports](https://github.com/openrattles/rattle/pull/166) to show each open goal, its expected type, and its local assumptions. I also [improved diagnostics](https://github.com/openrattles/rattle/pull/181) to help developers see which inputs explain a failed proof attempt.
 
-In [an experiment with AnTT](https://github.com/openrattles/rattle/issues/382), I narrowed a theorem to a single case. All 90 modules still passed. Rechecking an unchanged caller revealed precisely which guarantee the revised theorem had lost.
+- **Contract review.** Could a review tool illustrate a change to `requires` or `ensures` with [one unchanged caller](https://github.com/openrattles/rattle/issues/382)? I’d like to see what the caller now has to prove or can no longer assume.
+- **Proof repair.** With the contract held fixed, how often can an AI agent repair a proof from the goal and local assumptions alone? Does seeing the whole module help?
 
 ## AI agents and developer infrastructure
 
