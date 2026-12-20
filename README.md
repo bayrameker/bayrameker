@@ -1,20 +1,28 @@
 # Bayram Eker
 
+**The future of autonomous systems depends on what they can safely inherit.**
+
+A checkpoint, a mission log and a probability estimate each carry part of the past into the next decision. I study when that information is enough to act and what to check when it falls short.
+
 **AI Systems Architecture, Agent Reliability & Developer Infrastructure**
 
-I build developer tools for AI agents that need to resume interrupted work. I study what one worker must record so the next can tell which actions have already taken effect.
+I’m the founder and technical lead at [Neura Parse](https://github.com/neuraparse), where we build NODERIQ for mission intelligence and QFlow Studio for quantum workflows.
 
-I’m the founder and technical lead at [Neura Parse](https://github.com/neuraparse), where we build NODERIQ for mission intelligence and QFlow Studio for quantum workflows. I use simulated robot missions to study what an operator can learn from a task journal after an interruption. My [independent research](https://bayrameker.com/research) explores quantum approaches to decision-making.
+## Research and engineering
 
-## WitnessPlan
+**AI agents · [WitnessPlan](https://github.com/bayrameker/witnessplan)**
 
-An agent orders a book and loses the reply. Its checkpoint says to look for the receipt on shard `0`. Overnight, a deployment moves some orders to shard `1`. The next worker checks `0` and finds nothing. **Is it safe to order the book again?**
+An agent orders a book and loses the reply. By the time another agent takes over, a software update has changed where receipts are stored. The old checkpoint still opens. Can the new agent tell whether the book is already on its way?
 
-I built [WitnessPlan](https://github.com/bayrameker/witnessplan) to make questions like this testable. It can show two histories that look identical to a worker but require different decisions.
+I built WitnessPlan to find situations that look identical to an agent yet require different decisions. Its [upgrade check](https://github.com/bayrameker/witnessplan/blob/main/docs/upgrade.md) shows which receipts a new worker could miss and finds the shortest complete lookup plan when one exists. Related experiments cover [workers racing to retry an order](https://github.com/bayrameker/witnessplan/blob/main/docs/recovery.md) and [a delayed index update](https://github.com/bayrameker/witnessplan/blob/main/examples/dispatch_regression.antt) modeled in AnTT.
 
-My current focus is **recovery across software versions**. The [upgrade check](https://github.com/bayrameker/witnessplan/blob/main/docs/upgrade.md) shows which receipts a new worker could miss when it reads older checkpoints. When a complete search is possible, it finds the minimum number of lookups needed in the worst case.
+**Robotics · NODERIQ**
 
-Two related experiments cover [workers racing to retry the same order](https://github.com/bayrameker/witnessplan/blob/main/docs/recovery.md) and [a retry rule that fails when an index falls behind](https://github.com/bayrameker/witnessplan/blob/main/examples/dispatch_regression.antt). The second uses Open Rattle’s AnTT proof assistant.
+In a NODERIQ warehouse simulation, the robot reconnected before the operator’s map and the robot’s own position estimate agreed. I study what an operator taking over a mission can establish from the last known position and the task journal while those records catch up.
+
+**Quantum computing · [QANTIS](https://bayrameker.com/research)**
+
+Each new observation updates what a planner believes about its surroundings. In [our study on IBM Heron](https://arxiv.org/abs/2607.06760), we compared repeated belief updates from quantum hardware with exact Bayesian updates. We checked whether differences in those estimates would change the action a classical planner chose.
 
 ## Agent reliability tools
 
