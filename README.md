@@ -1,4 +1,9 @@
-# ![Selam, I’m Bayram Eker.](assets/selam.svg)
+<h1>
+  <picture>
+    <source media="(max-width: 500px)" srcset="assets/bayram-eker-mobile.webp">
+    <img src="assets/bayram-eker.webp" width="100%" alt="Bayram Eker">
+  </picture>
+</h1>
 
 I like turning *“it only happens sometimes”* into a test you can run.
 
