@@ -11,6 +11,8 @@ I started [Neura Parse](https://github.com/neuraparse), where we build [NODERIQ]
 
 ## What I’m building
 
+**[Aftervote](https://github.com/bayrameker/aftervote)** lets me change what a gesture means after the original signal is gone. [Try two movements](https://bayrameker.github.io/aftervote/#en). Pick *Next*, then *Back*. The answer swaps sides while the two stored bytes stay the same.
+
 **[WaitProbe](https://github.com/bayrameker/waitprobe)** checks what a workflow remembers after each reply. In a [LangGraph.js 1.8.2 test](https://github.com/bayrameker/waitprobe/blob/main/results/README.md), I tried 13 ways to pick paper, ink and a font for a print job. All 13 orders came out right. In 12, the saved state still marked an answered question as pending.
 
 **[WitnessPlan](https://github.com/bayrameker/witnessplan)** lets you [replay a race between two AI agents](https://github.com/bayrameker/witnessplan/blob/main/docs/recovery.md). You order a book, the request times out, and both agents try again. What should they check so you get exactly one copy?
